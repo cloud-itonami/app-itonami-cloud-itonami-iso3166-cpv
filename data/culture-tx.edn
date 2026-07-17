@@ -1,0 +1,14 @@
+;; data/culture-tx.edn — DataScript tx-data derived from src/culture/facts.cljc
+;; `culture.facts/catalog` (ADR-2607171400 addendum 2, Wave 1 country-level).
+;; Same shape across every cloud-itonami-iso3166-* sibling. Do not hand-edit;
+;; regenerate from the catalog.
+
+[
+#:culture{:id "cpv.dish.cachupa", :name "Cachupa", :country "CPV", :kind :dish, :summary "Stew of corn, beans and fish or meat from the Cape Verde islands, referred to as the country's national dish; each island has its own regional variation.", :url "https://en.wikipedia.org/wiki/Cachupa", :url-provenance :wikipedia-en, :retrieved-at "2026-07-17"}
+#:culture{:id "cpv.dish.xerem", :name "Xerém", :country "CPV", :kind :dish, :summary "Corn dish served with soup, part of Cape Verdean cuisine.", :url "https://en.wikipedia.org/wiki/Cape_Verdean_cuisine", :url-provenance :wikipedia-en, :retrieved-at "2026-07-17"}
+#:culture{:id "cpv.dish.buzio-cabra", :name "Búzio cabra", :country "CPV", :kind :dish, :summary "Seafood dish of Cape Verdean cuisine made from a conch sea snail.", :url "https://en.wikipedia.org/wiki/Cape_Verdean_cuisine", :url-provenance :wikipedia-en, :retrieved-at "2026-07-17"}
+#:culture{:id "cpv.dish.filhoses", :name "Filhoses", :country "CPV", :kind :dish, :summary "Fried banana balls made with flour and sugar (also called fdjoss), a dessert of Cape Verdean cuisine.", :url "https://en.wikipedia.org/wiki/Cape_Verdean_cuisine", :url-provenance :wikipedia-en, :retrieved-at "2026-07-17"}
+#:culture{:id "cpv.beverage.grogue", :name "Grogue", :country "CPV", :kind :beverage, :summary "Cape Verdean alcoholic beverage, an aguardente made from sugarcane, produced primarily on Santo Antão and Santiago.", :url "https://en.wikipedia.org/wiki/Grogue", :url-provenance :wikipedia-en, :retrieved-at "2026-07-17"}
+#:culture{:url "https://en.wikipedia.org/wiki/Ba%C3%ADa_das_Gatas", :id "cpv.festival.baia-das-gatas-festival", :kind :festival, :name-local "Festival de Música da Baía das Gatas", :country "CPV", :retrieved-at "2026-07-17", :summary "Music festival held every year since 1984 on a full-moon weekend in August on the beach of Baía das Gatas, São Vicente, Cape Verde.", :name "Baía das Gatas Music Festival", :url-provenance :wikipedia-en}
+#:culture{:id "cpv.heritage.cidade-velha", :name "Cidade Velha", :country "CPV", :kind :heritage, :summary "Oldest settlement in Cape Verde, founded in 1462 on Santiago island as the first European colonial settlement in the tropics; a UNESCO World Heritage Site since 2009.", :url "https://en.wikipedia.org/wiki/Cidade_Velha", :url-provenance :wikipedia-en, :retrieved-at "2026-07-17"}
+]
