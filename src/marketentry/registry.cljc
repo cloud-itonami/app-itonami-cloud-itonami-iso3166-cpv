@@ -1,0 +1,141 @@
+(ns marketentry.registry
+  "Pure-function market-entry filing-draft + filing-submit record
+  construction -- an append-only market-entry book-of-record draft.
+
+  Like every sibling actor's registry, there is no single international
+  reference-number standard for a public-procurement market-entry
+  filing -- every jurisdiction assigns its own format. This namespace
+  does NOT invent one; it builds a jurisdiction-scoped sequence number
+  and validates the record's required fields, the same honest,
+  non-fabricating discipline `marketentry.facts` uses.
+
+  `engagement-fee-matches-claim?` is an HONEST reapplication of the
+  SAME ground-truth-recompute DISCIPLINE sibling actors use (verify a
+  claimed monetary total against the entity's own recorded quantity x
+  unit fields), reapplied to a market-entry engagement fee line.
+
+  `registration-fee-classification-mismatch?` is THIS vertical's own new
+  ground-truth check, grounding CPV's flagship governor check
+  (`marketentry.governor/registration-fee-threshold-violations`): the
+  ARAP Estatuto's own Annex fee table (Artigo 43.º(1)(b), see
+  `marketentry.facts`) exempts goods/services and public-works contracts
+  valued up to 2,000,000 CVE from the contract-registration fee, but
+  NEVER exempts consulting-services contracts regardless of value. This
+  is a THRESHOLD/BAND-CLASSIFICATION check -- not a boolean
+  registry-membership read of the supplier, not a flat single-number
+  threshold, but whether the engagement's own declared `:contract-value`
+  AND `:contract-kind` together cross a real, government-published,
+  per-kind de-minimis exemption boundary (sourced from
+  `marketentry.facts`, NEVER hardcoded here -- the same discipline
+  `required-evidence-satisfied?` uses for evidence checklists).
+
+  This namespace is pure data + pure functions -- no I/O, no network
+  call to any real ARAP, eCompras/ePCV, DGRNI/PEO or DNRE system. It
+  builds the RECORD an operator would keep, not the act of submitting an
+  eCompras/ePCV tender response itself (that is `marketentry.operation`'s
+  `:filing/submit`, always human-gated -- see README Actuation)."
+  (:require [clojure.string :as str]))
+
+(defn- unsigned-certificate
+  "Every certificate this actor produces is UNSIGNED -- signature is
+  the market-entry operator's act, not this actor's."
+  [kind subject record-id]
+  {"@context" ["https://www.w3.org/ns/credentials/v2"]
+   "type" ["VerifiableCredential" kind]
+   "credentialSubject" {"id" subject "record" record-id}
+   "proof" nil
+   "issued_by_registry" false
+   "status" "draft-unsigned"})
+
+(defn- zero-pad [n w]
+  (let [s (str n)]
+    (str (apply str (repeat (max 0 (- w (count s))) "0")) s)))
+
+(defn compute-engagement-fee
+  "The ground-truth engagement fee for `engagement`'s own `:base-fee`
+  and `:monitoring-months` x `:monthly-rate` -- a single flat
+  base + months x rate calculation, not a full pricing engine."
+  [{:keys [base-fee monthly-rate monitoring-months]}]
+  (+ (double base-fee)
+     (* (double monthly-rate) (double monitoring-months))))
+
+(defn engagement-fee-matches-claim?
+  "Does `engagement`'s own `:claimed-fee` equal the independently
+  recomputed `compute-engagement-fee`?"
+  [{:keys [claimed-fee] :as engagement}]
+  (== (double claimed-fee) (compute-engagement-fee engagement)))
+
+(defn registration-fee-exempt-ground-truth?
+  "Is `engagement`'s own declared `:contract-value` + `:contract-kind`
+  actually below the ARAP contract-registration-fee exemption threshold
+  for that contract kind (`threshold-map`, sourced from
+  `marketentry.facts` -- NEVER hardcoded here)? A `nil` threshold for a
+  kind (consulting-services contracts, per the ARAP Estatuto's own Annex)
+  means NO exemption exists for that kind at any value."
+  [{:keys [contract-kind contract-value]} threshold-map]
+  (boolean
+   (when (and contract-kind contract-value (seq threshold-map))
+     (when-let [threshold (get threshold-map contract-kind)]
+       (<= (double contract-value) (double threshold))))))
+
+(defn registration-fee-classification-mismatch?
+  "Does `engagement`'s own declared `:registration-fee-exempt?` claim
+  DISAGREE with the independently recomputed ground truth
+  (`registration-fee-exempt-ground-truth?`)? The flagship check this
+  vertical adds -- a THRESHOLD/BAND-CLASSIFICATION mismatch, grounded in
+  the ARAP Estatuto's own Annex fee table (Artigo 43.º(1)(b)), not a
+  boolean registry-membership check or a flat single-number threshold.
+
+  Missing `:contract-value`/`:contract-kind`, or a missing/empty
+  `threshold-map`, is never treated as a mismatch here (that is the
+  `evidence-incomplete` check's job, upstream, where an assessment must
+  already exist)."
+  [{:keys [contract-kind contract-value registration-fee-exempt?] :as engagement} threshold-map]
+  (boolean
+   (when (and contract-kind contract-value (seq threshold-map) (some? registration-fee-exempt?))
+     (not= (boolean registration-fee-exempt?)
+           (registration-fee-exempt-ground-truth? engagement threshold-map)))))
+
+(defn register-draft
+  "Validate + construct the FILING-DRAFT registration DRAFT -- the
+  market-entry operator's own act of preparing an eCompras/ePCV tender
+  response package. Pure function -- does not touch any real ARAP,
+  eCompras/ePCV, DGRNI/PEO or DNRE system."
+  [engagement-id jurisdiction sequence]
+  (when-not (and engagement-id (not= engagement-id ""))
+    (throw (ex-info "draft: engagement_id required" {})))
+  (when-not (and jurisdiction (not= jurisdiction ""))
+    (throw (ex-info "draft: jurisdiction required" {})))
+  (when (< sequence 0)
+    (throw (ex-info "draft: sequence must be >= 0" {})))
+  (let [draft-number (str (str/upper-case jurisdiction) "-DFT-" (zero-pad sequence 6))
+        record {"record_id" draft-number
+                "kind" "filing-draft"
+                "engagement_id" engagement-id
+                "jurisdiction" jurisdiction
+                "immutable" true}]
+    {"record" record "draft_number" draft-number
+     "certificate" (unsigned-certificate "FilingDraft" draft-number draft-number)}))
+
+(defn register-submit
+  "Validate + construct the FILING-SUBMIT registration DRAFT -- the
+  market-entry operator's own act of actually submitting an eCompras/
+  ePCV tender response (always human-gated upstream)."
+  [engagement-id jurisdiction sequence]
+  (when-not (and engagement-id (not= engagement-id ""))
+    (throw (ex-info "submit: engagement_id required" {})))
+  (when-not (and jurisdiction (not= jurisdiction ""))
+    (throw (ex-info "submit: jurisdiction required" {})))
+  (when (< sequence 0)
+    (throw (ex-info "submit: sequence must be >= 0" {})))
+  (let [submit-number (str (str/upper-case jurisdiction) "-SUB-" (zero-pad sequence 6))
+        record {"record_id" submit-number
+                "kind" "filing-submit"
+                "engagement_id" engagement-id
+                "jurisdiction" jurisdiction
+                "immutable" true}]
+    {"record" record "submit_number" submit-number
+     "certificate" (unsigned-certificate "FilingSubmit" submit-number submit-number)}))
+
+(defn append [history result]
+  (conj (vec history) (get result "record")))
