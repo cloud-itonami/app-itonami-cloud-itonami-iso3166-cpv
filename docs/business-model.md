@@ -7,7 +7,7 @@ Market-entry compliance for the Republic of Cabo Verde.
   Finance sector), Código da Contratação Pública (Lei n.º 88/VIII/2015,
   de 14 de Abril); live e-procurement information/on-boarding hub
   eCompras (`mf.gov.cv/web/ecompras`) linking to the supplier-facing
-  platform ePCV (`epcv.gov.cv`) (see `src/marketentry/facts.cljc`)
+  platform ePCV (`epcv.gov.cv`) (see `src/marketentry/facts.kotoba`)
 - DGRNI (Direção Geral dos Registos, Notariado e Identificação,
   Ministério da Justiça) company/commercial registration and central
   registry of collective entities (Decreto-Lei n.º 47/2016), via Portal
