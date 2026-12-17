@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ThresholdBand } from './ThresholdBand.js';
-import type { CompliancePhase } from './CompliancePhase.js';
+import type { Iso3166CpvSchemeEntry } from './Iso3166CpvSchemeEntry.js';
+import type { Iso3166CpvCrosswalkEdge } from './Iso3166CpvCrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace StatutoryProvision {
+export namespace Iso3166CpvConceptNode {
   export type PropertyKeys =
-    | 'articleReference'
-    | 'bandId'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'instrumentNumber'
-    | 'legalInstrument'
-    | 'phaseId'
-    | 'provisionId'
-    | 'provisionText'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governingBand: $SingleLinkAccessor<ThresholdBand>;
-    readonly mandatingPhase: $SingleLinkAccessor<CompliancePhase>;
+    readonly crosswalkEdges: Iso3166CpvCrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166CpvSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArticleReference'
+     *   display name: 'CanonicalLabel'
      */
-    readonly articleReference: $PropType['string'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BandId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bandId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClassificationCode'
+     */
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -77,33 +91,33 @@ export namespace StatutoryProvision {
     /**
      *   property status: active
      *
-     *   display name: 'InstrumentNumber'
+     *   display name: 'HierarchyDepth'
      */
-    readonly instrumentNumber: $PropType['string'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LegalInstrument'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly legalInstrument: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseId'
+     *   display name: 'ParentConceptCode'
      */
-    readonly phaseId: $PropType['string'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProvisionId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly provisionId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProvisionText'
+     *   display name: 'SchemeEntryId'
      */
-    readonly provisionText: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +133,35 @@ export namespace StatutoryProvision {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<StatutoryProvision, StatutoryProvision.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166CpvConceptNode, Iso3166CpvConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StatutoryProvision.Props = keyof StatutoryProvision.Props,
-  > = $Osdk.Instance<StatutoryProvision, OPTIONS, K>;
+    K extends keyof Iso3166CpvConceptNode.Props = keyof Iso3166CpvConceptNode.Props,
+  > = $Osdk.Instance<Iso3166CpvConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StatutoryProvision.Props = keyof StatutoryProvision.Props,
+    K extends keyof Iso3166CpvConceptNode.Props = keyof Iso3166CpvConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface StatutoryProvision extends $ObjectTypeDefinition {
+export interface Iso3166CpvConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'StatutoryProvision';
-  primaryKeyApiName: 'provisionId';
+  apiName: 'Iso3166CpvConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: StatutoryProvision.ObjectSet;
-    props: StatutoryProvision.Props;
-    linksType: StatutoryProvision.Links;
-    strictProps: StatutoryProvision.StrictProps;
-    requiredProps: 'provisionId';
-    apiName: 'StatutoryProvision';
-    description: 'A legal provision from Cabo Verde statute (Lei, Decreto-Lei, or regulation) relevant to market-entry or procurement compliance.';
-    displayName: 'Statutory Provision';
+    objectSet: Iso3166CpvConceptNode.ObjectSet;
+    props: Iso3166CpvConceptNode.Props;
+    linksType: Iso3166CpvConceptNode.Links;
+    strictProps: Iso3166CpvConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Iso3166CpvConceptNode';
+    description: 'Deterministic classification node implementing oac.KuniChiikiBunrui.';
+    displayName: 'ISO3166-CPV Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +169,43 @@ export interface StatutoryProvision extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governingBand: $ObjectMetadata.Link<ThresholdBand, false>;
-      mandatingPhase: $ObjectMetadata.Link<CompliancePhase, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Iso3166CpvCrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166CpvSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'provisionId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ArticleReference'
+       *   display name: 'CanonicalLabel'
        */
-      articleReference: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BandId'
+       *   display name: 'CanonicalTargetId'
        */
-      bandId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClassificationCode'
+       */
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +233,33 @@ export interface StatutoryProvision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InstrumentNumber'
+       *   display name: 'HierarchyDepth'
        */
-      instrumentNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LegalInstrument'
+       *   display name: 'OntologyVerificationState'
        */
-      legalInstrument: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseId'
+       *   display name: 'ParentConceptCode'
        */
-      phaseId: $PropertyDef<'string', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProvisionId'
+       *   display name: 'RepositoryAnchorId'
        */
-      provisionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProvisionText'
+       *   display name: 'SchemeEntryId'
        */
-      provisionText: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +273,21 @@ export interface StatutoryProvision extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.StatutoryProvision';
+    rid: 'ri.Iso3166CpvConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'provisionId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const StatutoryProvision = {
+export const Iso3166CpvConceptNode = {
   type: 'object',
-  apiName: 'StatutoryProvision',
+  apiName: 'Iso3166CpvConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'provisionId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.StatutoryProvision',
+    rid: 'ri.Iso3166CpvConceptNode',
   },
-} satisfies StatutoryProvision & { internalDoNotUseMetadata: { rid: string } } as StatutoryProvision;
+} satisfies Iso3166CpvConceptNode & { internalDoNotUseMetadata: { rid: string } } as Iso3166CpvConceptNode;

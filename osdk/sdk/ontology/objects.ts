@@ -1,6 +1,6 @@
-export { CommercialRegistration } from './objects/CommercialRegistration.js';
-export { CompliancePhase } from './objects/CompliancePhase.js';
-export { ProcurementContract } from './objects/ProcurementContract.js';
-export { StatutoryProvision } from './objects/StatutoryProvision.js';
-export { TaxIdentification } from './objects/TaxIdentification.js';
-export { ThresholdBand } from './objects/ThresholdBand.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Iso3166CpvConceptNode } from './objects/Iso3166CpvConceptNode.js';
+export { Iso3166CpvCrosswalkEdge } from './objects/Iso3166CpvCrosswalkEdge.js';
+export { Iso3166CpvReceipt } from './objects/Iso3166CpvReceipt.js';
+export { Iso3166CpvSchemeEntry } from './objects/Iso3166CpvSchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
