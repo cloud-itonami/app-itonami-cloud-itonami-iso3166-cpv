@@ -8,17 +8,17 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace classifyThresholdBand {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    bandId: {
-      displayName: 'BandId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    contractId: {
-      displayName: 'ContractId';
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -29,11 +29,11 @@ export namespace classifyThresholdBand {
       nullable: false;
       type: 'timestamp';
     };
-    effectiveDate: {
-      displayName: 'EffectiveDate';
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
       multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,35 +47,47 @@ export namespace classifyThresholdBand {
       nullable: false;
       type: 'string';
     };
-    exemptionApplicable: {
-      displayName: 'ExemptionApplicable';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    lowerBound: {
-      displayName: 'LowerBound';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
-    };
-    upperBound: {
-      displayName: 'UpperBound';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
     };
     validationDigest: {
       displayName: 'ValidationDigest';
@@ -86,30 +98,34 @@ export namespace classifyThresholdBand {
   };
 
   /**
-   * Recompute and reclassify a de-minimis exemption threshold band under ARAP Decreto-lei nº 55/2015.
+   * Record a verified crosswalk edge from ISO3166-CPV.
    */
   export interface Params {
-    readonly bandId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly contractId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly effectiveDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly exemptionApplicable: ActionParam.PrimitiveType<'boolean'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lowerBound: ActionParam.PrimitiveType<'double'>;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly upperBound: ActionParam.PrimitiveType<'double'>;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
@@ -117,68 +133,70 @@ export namespace classifyThresholdBand {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Recompute and reclassify a de-minimis exemption threshold band under ARAP Decreto-lei nº 55/2015.
+     * Record a verified crosswalk edge from ISO3166-CPV.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: classifyThresholdBand.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<classifyThresholdBand.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Recompute and reclassify a de-minimis exemption threshold band under ARAP Decreto-lei nº 55/2015.
+ * Record a verified crosswalk edge from ISO3166-CPV.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} bandId
- * @param {ActionParam.PrimitiveType<"string">} [contractId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [effectiveDate]
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"boolean">} exemptionApplicable
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} lowerBound
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
- * @param {ActionParam.PrimitiveType<"double">} upperBound
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface classifyThresholdBand extends ActionDefinition<classifyThresholdBand.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'classifyThresholdBand';
-    description: 'Recompute and reclassify a de-minimis exemption threshold band under ARAP Decreto-lei nº 55/2015.';
-    displayName: 'Classify Threshold Band';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISO3166-CPV.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      ThresholdBand: {
+      Iso3166CpvCrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: classifyThresholdBand.ParamsDefinition;
-    rid: 'ri.action.classify-threshold-band';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'classify-threshold-band';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: classifyThresholdBand.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'classifyThresholdBand';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'classify-threshold-band';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const classifyThresholdBand: classifyThresholdBand = {
-  apiName: 'classifyThresholdBand',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'classify-threshold-band',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };
